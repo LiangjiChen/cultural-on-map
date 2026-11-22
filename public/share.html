@@ -143,6 +143,38 @@
     font-size: clamp(12px, 1.4vw, 14px);
     letter-spacing: 2px;
   }
+  .hero-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+  .hero-top .hero-eyebrow { margin: 0; }
+  .hero-download {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid rgba(210,166,78,.55);
+    border-radius: 2px;
+    background: rgba(210,166,78,.1);
+    color: #f0d9a4;
+    font-size: 12.5px;
+    letter-spacing: 1.2px;
+    white-space: nowrap;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
+  }
+  .hero-download::before { content: "↓"; font-size: 14px; line-height: 1; }
+  .hero-download:hover {
+    background: rgba(210,166,78,.2);
+    border-color: rgba(210,166,78,.85);
+    color: #fff4d8;
+  }
   .hero h1 {
     margin: 0;
     font-family: var(--serif);
@@ -194,7 +226,7 @@
   .hero-seal-mark {
     position: absolute;
     right: clamp(24px, 9vw, 140px);
-    top: clamp(60px, 12vw, 130px);
+    top: clamp(96px, 16vw, 190px);
     z-index: 2;
     width: clamp(86px, 12vw, 132px);
     height: clamp(86px, 12vw, 132px);
@@ -584,8 +616,11 @@
     <div class="hero-mark" aria-hidden="true">诗</div>
     <div class="hero-seal-mark" aria-hidden="true">诗</div>
     <div class="wrap">
-      <div class="hero-inner">
+      <div class="hero-top">
         <p class="hero-eyebrow">一场关于诗词、地理与 AI 的创作分享</p>
+        <a class="hero-download" href="/share/poetry-share.pptx" download="诗词山河-创作分享.pptx" title="下载 PPT 到本地分享">下载 PPT</a>
+      </div>
+      <div class="hero-inner">
         <h1>诗词山河</h1>
         <p class="hero-sub">让每一首诗，回到它诞生的山河之间</p>
         <p class="hero-desc">从一句需求，到 600 首唐宋诗词的可探索地图</p>
