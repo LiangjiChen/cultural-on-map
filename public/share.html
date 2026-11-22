@@ -1,0 +1,1116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>诗词山河 · 创作分享</title>
+<meta name="description" content="从一句需求到 600 首唐宋诗词的可探索地图：诗词山河创作分享。" />
+<link rel="icon" href="/favicon.svg" />
+<style>
+  :root {
+    --paper: #f5f1e8;
+    --paper-light: #fbf8f0;
+    --paper-deep: #ece5d6;
+    --ink: #293a33;
+    --ink-soft: #536158;
+    --muted: #8a8877;
+    --line: #ddd5c5;
+    --vermilion: #a54838;
+    --vermilion-dark: #78352c;
+    --navy: #183b45;
+    --navy-2: #285866;
+    --gold: #c19a52;
+    --serif: "Noto Serif SC", "Songti SC", STSong, SimSun, serif;
+    --sans: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-width: 320px;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: var(--sans);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 10% 6%, rgba(255,255,255,.8), transparent 32%),
+      radial-gradient(circle at 90% 24%, rgba(216,199,163,.18), transparent 34%),
+      repeating-linear-gradient(0deg, rgba(75,62,40,.015) 0, rgba(75,62,40,.015) 1px, transparent 1px, transparent 4px);
+  }
+  a { color: inherit; text-decoration: none; }
+  ::selection { color: #fffaf0; background: var(--vermilion); }
+  img { display: block; max-width: 100%; }
+
+  .progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 3px;
+    z-index: 60;
+    background: transparent;
+  }
+  .progress span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--vermilion), var(--gold));
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: 64px;
+    padding: 0 clamp(18px, 4vw, 40px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    background: rgba(248,245,237,.92);
+    border-bottom: 1px solid rgba(148,133,105,.22);
+    backdrop-filter: blur(14px);
+  }
+  .topbar-brand { display: flex; align-items: center; gap: 11px; }
+  .seal {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 3px 5px 2px 4px;
+    background: var(--vermilion);
+    border: 1px solid #87392d;
+    box-shadow: inset 0 0 0 3px rgba(255,248,233,.22);
+    color: #fff8e9;
+    font-family: var(--serif);
+    font-size: 20px;
+    line-height: 1;
+    transform: rotate(-2deg);
+  }
+  .topbar-name { display: flex; flex-direction: column; line-height: 1.25; }
+  .topbar-name strong { font-family: var(--serif); font-size: 17px; letter-spacing: 3px; font-weight: 600; }
+  .topbar-name small { color: var(--muted); font-size: 10px; letter-spacing: 3px; }
+  .topbar-nav { display: flex; align-items: center; gap: clamp(10px, 2.2vw, 26px); font-size: 13px; color: var(--ink-soft); }
+  .topbar-nav a { padding: 6px 2px; border-bottom: 1px solid transparent; }
+  .topbar-nav a:hover { color: var(--vermilion); border-bottom-color: rgba(165,72,56,.4); }
+  .topbar-nav .back { padding: 7px 14px; border: 1px solid var(--line); border-radius: 2px; color: var(--vermilion); }
+  .topbar-nav .back:hover { background: rgba(165,72,56,.06); border-color: rgba(165,72,56,.4); }
+
+  .wrap { width: min(1120px, 100%); margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 78% 22%, rgba(210,166,78,.22), transparent 42%),
+      radial-gradient(circle at 12% 88%, rgba(40,88,102,.55), transparent 48%),
+      var(--navy);
+    color: #f6efe0;
+    padding: clamp(64px, 9vw, 116px) 0 clamp(56px, 7vw, 92px);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(246,239,224,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(246,239,224,.045) 1px, transparent 1px);
+    background-size: 78px 78px;
+    mask-image: radial-gradient(circle at 30% 30%, #000, transparent 78%);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--gold);
+    opacity: .85;
+  }
+  .hero-inner { position: relative; z-index: 2; max-width: 760px; }
+  .hero-eyebrow {
+    margin: 0 0 26px;
+    color: var(--gold);
+    font-size: clamp(12px, 1.4vw, 14px);
+    letter-spacing: 2px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(46px, 9vw, 88px);
+    line-height: 1.12;
+    letter-spacing: 6px;
+    color: #fffaf0;
+    text-shadow: 0 18px 50px rgba(0,0,0,.22);
+  }
+  .hero-sub {
+    margin: 22px 0 0;
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.7vw, 27px);
+    letter-spacing: 1.5px;
+    color: #e8dcc1;
+  }
+  .hero-desc { margin: 14px 0 0; color: #b9ccce; font-size: clamp(13px, 1.6vw, 16px); }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .hero-pills span {
+    padding: 7px 16px;
+    border: 1px solid rgba(232,220,193,.28);
+    background: rgba(40,88,102,.55);
+    border-radius: 2px;
+    color: #f3ebd8;
+    font-size: 12.5px;
+    letter-spacing: 1px;
+  }
+  .hero-meta {
+    margin-top: 34px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(232,220,193,.2);
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 1.6px;
+  }
+  .hero-mark {
+    position: absolute;
+    right: clamp(-30px, 2vw, 40px);
+    bottom: clamp(-50px, -2vw, -20px);
+    z-index: 1;
+    font-family: var(--serif);
+    font-size: clamp(180px, 30vw, 340px);
+    line-height: 1;
+    color: rgba(246,239,224,.045);
+    user-select: none;
+    pointer-events: none;
+  }
+  .hero-seal-mark {
+    position: absolute;
+    right: clamp(24px, 9vw, 140px);
+    top: clamp(60px, 12vw, 130px);
+    z-index: 2;
+    width: clamp(86px, 12vw, 132px);
+    height: clamp(86px, 12vw, 132px);
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(210,166,78,.5);
+    border-radius: 50%;
+    color: #e8dcc1;
+    font-family: var(--serif);
+    font-size: clamp(32px, 4.4vw, 48px);
+  }
+  .hero-seal-mark::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(210,166,78,.24);
+    border-radius: 50%;
+  }
+
+  /* ---------- sections ---------- */
+  section.block { padding: clamp(58px, 7vw, 94px) 0; }
+  section.tint { background: linear-gradient(180deg, rgba(236,229,214,.55), rgba(236,229,214,.22)); }
+  section.dark {
+    color: #f2ecdd;
+    background:
+      radial-gradient(circle at 88% 10%, rgba(40,88,102,.65), transparent 46%),
+      var(--navy);
+  }
+  section.dark .eyebrow, section.dark .minute { color: var(--gold); }
+  section.dark .eyebrow::before { background: var(--gold); }
+  section.dark h2 { color: #fffaf0; }
+  section.dark .lede { color: #c3d2d2; }
+  section.dark .card { background: rgba(255,250,240,.05); border-color: rgba(232,220,193,.22); border-left-color: var(--gold); }
+  section.dark .card h3 { color: #f6efe0; }
+  section.dark .card p, section.dark .card li { color: #c8d4d4; }
+  section.dark .num { color: var(--gold); }
+  section.dark .note { border-color: rgba(232,220,193,.24); color: #c3d2d2; }
+  section.dark .dotline { background: rgba(232,220,193,.25); }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 14px;
+    color: var(--vermilion);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 2.4px;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--vermilion); }
+  .minute {
+    margin-left: auto;
+    padding: 3px 10px;
+    border: 1px solid rgba(165,72,56,.24);
+    background: rgba(165,72,56,.06);
+    color: var(--vermilion);
+    font-size: 10.5px;
+    letter-spacing: 1px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  section.dark .minute { border-color: rgba(210,166,78,.34); background: rgba(210,166,78,.09); }
+  h2 {
+    margin: 0;
+    max-width: 860px;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(26px, 4.2vw, 42px);
+    line-height: 1.35;
+    letter-spacing: 1.5px;
+    color: var(--ink);
+  }
+  .lede {
+    max-width: 780px;
+    margin: 20px 0 0;
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.9;
+  }
+  .section-body { margin-top: clamp(32px, 4vw, 44px); }
+
+  .grid { display: grid; gap: 18px; }
+  .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .card {
+    position: relative;
+    padding: 24px 22px;
+    background: var(--paper-light);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--vermilion);
+    border-radius: 2px;
+  }
+  .card h3 {
+    margin: 0 0 10px;
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: .8px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .card p { margin: 0; color: var(--ink-soft); font-size: 13.5px; line-height: 1.85; }
+  .card p + p { margin-top: 8px; }
+  .card ul { margin: 8px 0 0; padding-left: 16px; color: var(--ink-soft); font-size: 13px; line-height: 1.9; }
+  .card li::marker { color: var(--vermilion); }
+  .num {
+    display: block;
+    margin-bottom: 8px;
+    font-family: var(--serif);
+    font-size: 24px;
+    line-height: 1;
+    color: var(--vermilion);
+    letter-spacing: 1px;
+  }
+  .tag {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 2px 9px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 10.5px;
+    letter-spacing: 1px;
+  }
+
+  .quote {
+    margin: 0 0 26px;
+    padding: 26px 0 26px 28px;
+    border-left: 2px solid var(--gold);
+    font-family: var(--serif);
+    font-size: clamp(20px, 2.9vw, 30px);
+    line-height: 1.75;
+    letter-spacing: 2px;
+    color: var(--ink);
+  }
+  .quote cite {
+    display: block;
+    margin-top: 14px;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 12px;
+    font-style: normal;
+    letter-spacing: 1.2px;
+  }
+  section.dark .quote { color: #f6efe0; }
+  section.dark .quote cite { color: #a9babb; }
+
+  .note {
+    margin-top: 22px;
+    padding: 14px 18px;
+    border: 1px dashed var(--line);
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    line-height: 1.85;
+  }
+
+  /* process steps */
+  .flow { display: grid; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .flow.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .step {
+    padding: 20px 16px;
+    background: var(--paper-light);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--navy-2);
+    border-radius: 2px;
+  }
+  .step b {
+    display: block;
+    margin-bottom: 8px;
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: .6px;
+  }
+  .step span { display: block; color: var(--ink-soft); font-size: 12.5px; line-height: 1.8; }
+  .step em {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--vermilion);
+    font-family: var(--serif);
+    font-size: 12px;
+    font-style: normal;
+    letter-spacing: 1.5px;
+  }
+  section.dark .step { background: rgba(255,250,240,.05); border-color: rgba(232,220,193,.2); }
+  section.dark .step b { color: #f6efe0; }
+  section.dark .step span { color: #c1cfcf; }
+  section.dark .step em { color: var(--gold); }
+
+  /* timeline */
+  .timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 6px; }
+  .tl-item { padding: 0 18px 0 0; }
+  .tl-item + .tl-item { padding-left: 22px; border-left: 1px solid var(--line); }
+  .tl-day {
+    position: relative;
+    padding-top: 22px;
+    font-family: var(--serif);
+    font-size: 16px;
+    letter-spacing: 1px;
+    color: var(--vermilion);
+  }
+  .tl-day::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--vermilion);
+    box-shadow: 0 0 0 4px rgba(165,72,56,.14);
+  }
+  .tl-item h3 { margin: 8px 0 10px; font-family: var(--serif); font-size: 17px; font-weight: 600; letter-spacing: .5px; }
+  .tl-item ul { margin: 0; padding-left: 15px; color: var(--ink-soft); font-size: 12.5px; line-height: 1.9; }
+  .tl-item li::marker { color: var(--gold); }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
+  .stat {
+    padding: 24px 20px;
+    text-align: center;
+    background: var(--paper-light);
+    border: 1px solid var(--line);
+  }
+  .stat strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 1;
+    color: var(--vermilion);
+  }
+  .stat span { display: block; margin-top: 10px; color: var(--muted); font-size: 12px; letter-spacing: 1.4px; }
+
+  /* tool table */
+  .table { border: 1px solid var(--line); background: var(--paper-light); }
+  .table-row {
+    display: grid;
+    grid-template-columns: 1.15fr 1.1fr 1.5fr;
+    gap: 16px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    align-items: baseline;
+  }
+  .table-row:last-child { border-bottom: 0; }
+  .table-row.head {
+    background: rgba(236,229,214,.7);
+    color: var(--muted);
+    font-size: 10.5px;
+    letter-spacing: 2px;
+    padding-top: 11px;
+    padding-bottom: 11px;
+  }
+  .table-row b { font-family: var(--serif); font-size: 14.5px; font-weight: 600; letter-spacing: .4px; }
+  .table-row span { color: var(--ink-soft); }
+
+  /* figures */
+  .figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+  figcaption { margin-top: 12px; font-size: 12.5px; line-height: 1.85; color: var(--ink-soft); }
+  figcaption strong {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* discussion */
+  .questions { display: grid; gap: 14px; margin-top: 28px; }
+  .question {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 16px;
+    align-items: start;
+    padding: 18px 20px;
+    border: 1px solid rgba(232,220,193,.24);
+    background: rgba(255,250,240,.05);
+  }
+  .question b {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--gold);
+  }
+  .question p { margin: 0; font-size: 14.5px; line-height: 1.8; color: #e7dfcd; }
+
+  .closing {
+    margin-top: clamp(46px, 7vw, 74px);
+    padding-top: 32px;
+    border-top: 1px solid rgba(232,220,193,.22);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 22px;
+  }
+  .closing h2 { font-size: clamp(36px, 6vw, 58px); letter-spacing: 5px; }
+  .closing .addr { text-align: right; }
+  .closing .addr small { display: block; color: #a9babb; font-size: 11px; letter-spacing: 2px; }
+  .closing .addr a {
+    display: inline-block;
+    margin-top: 6px;
+    color: var(--gold);
+    font-family: var(--serif);
+    font-size: 15px;
+    letter-spacing: .5px;
+    border-bottom: 1px solid rgba(210,166,78,.4);
+  }
+  .closing .addr a:hover { color: #f0d9a4; }
+
+  footer.site {
+    padding: 26px 0 34px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+  footer.site .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  footer.site .f-brand { display: flex; align-items: center; gap: 9px; }
+  footer.site .seal { width: 24px; height: 24px; font-size: 13px; box-shadow: inset 0 0 0 2px rgba(255,248,233,.22); }
+  footer.site a.back { color: var(--vermilion); border-bottom: 1px solid rgba(165,72,56,.35); }
+
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .g4, .flow, .flow.five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 0; }
+    .tl-item:nth-child(3) { border-left: 0; padding-left: 0; }
+    .table-row { grid-template-columns: 1fr 1.35fr; }
+    .table-row b { grid-column: 1 / -1; }
+  }
+  @media (max-width: 620px) {
+    .topbar { height: 56px; }
+    .topbar-nav a:not(.back) { display: none; }
+    .hero-seal-mark { display: none; }
+    .g2, .g3, .g4, .flow, .flow.five, .figures, .stats, .timeline { grid-template-columns: 1fr; }
+    .tl-item { padding: 0; }
+    .tl-item + .tl-item { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); padding-top: 20px; }
+    .tl-item:nth-child(3) { padding-top: 20px; }
+    .table-row { grid-template-columns: 1fr; gap: 6px; }
+    .table-row.head { display: none; }
+    .quote { padding-left: 18px; font-size: 18px; }
+    h2 { letter-spacing: .5px; }
+    .closing .addr { text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+  @media print {
+    .topbar, .progress { display: none; }
+    .hero { color: #183b45; background: #fff; }
+    .hero h1, .hero-sub { color: #183b45; }
+    section { break-inside: avoid; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress"><span id="progressBar"></span></div>
+
+<header class="topbar">
+  <a class="topbar-brand" href="#top" aria-label="回到分享顶部">
+    <span class="seal">诗</span>
+    <span class="topbar-name"><strong>诗词山河</strong><small>创作分享</small></span>
+  </a>
+  <nav class="topbar-nav" aria-label="分享导航">
+    <a href="#agenda">路线</a>
+    <a href="#origin">缘起</a>
+    <a href="#process">过程</a>
+    <a href="#launch">上线</a>
+    <a href="#value">价值</a>
+    <a class="back" href="/">返回地图</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- 01 cover -->
+  <section class="hero">
+    <div class="hero-mark" aria-hidden="true">诗</div>
+    <div class="hero-seal-mark" aria-hidden="true">诗</div>
+    <div class="wrap">
+      <div class="hero-inner">
+        <p class="hero-eyebrow">一场关于诗词、地理与 AI 的创作分享</p>
+        <h1>诗词山河</h1>
+        <p class="hero-sub">让每一首诗，回到它诞生的山河之间</p>
+        <p class="hero-desc">从一句需求，到 600 首唐宋诗词的可探索地图</p>
+        <div class="hero-pills">
+          <span>600 首诗词</span>
+          <span>39 个历史区域</span>
+          <span>4 个开发日</span>
+        </div>
+        <p class="hero-meta">40 分钟分享 · 20 分钟提问</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 agenda -->
+  <section class="block tint" id="agenda">
+    <div class="wrap">
+      <p class="eyebrow">分享路线<span class="minute">1 分钟</span></p>
+      <h2>今天，我们沿着四个问题前进</h2>
+      <div class="section-body grid g2">
+        <article class="card reveal">
+          <span class="num">01</span>
+          <h3>为什么做？</h3>
+          <p>诗词为什么需要一张地图，先看看最终成品。</p>
+          <span class="tag">第 3—4 页</span>
+        </article>
+        <article class="card reveal">
+          <span class="num">02</span>
+          <h3>怎样做出来？</h3>
+          <p>时间线、工具分工，以及五个关键步骤。</p>
+          <span class="tag">第 5—12 页</span>
+        </article>
+        <article class="card reveal">
+          <span class="num">03</span>
+          <h3>如何上线与迭代？</h3>
+          <p>发布到互联网，在使用反馈中持续修正。</p>
+          <span class="tag">第 13—14 页</span>
+        </article>
+        <article class="card reveal">
+          <span class="num">04</span>
+          <h3>带来什么启发？</h3>
+          <p>数字人文的价值，应用场景与开放讨论。</p>
+          <span class="tag">第 15—16 页</span>
+        </article>
+      </div>
+      <p class="note">分享 40 分钟 · 提问与讨论 20 分钟</p>
+    </div>
+  </section>
+
+  <!-- 03 why -->
+  <section class="block" id="origin">
+    <div class="wrap">
+      <p class="eyebrow">01 为什么做<span class="minute">3 分钟</span></p>
+      <h2>读诗时，我们也在读一段旅程</h2>
+      <div class="section-body">
+        <blockquote class="quote">
+          故人西辞黄鹤楼，烟花三月下扬州。
+          <cite>—— 李白《黄鹤楼送孟浩然之广陵》</cite>
+        </blockquote>
+        <div class="grid g3">
+          <article class="card reveal">
+            <h3>在哪里？</h3>
+            <p>黄鹤楼与扬州，在地图上相距多远？</p>
+          </article>
+          <article class="card reveal">
+            <h3>怎样走？</h3>
+            <p>从武昌到扬州，为什么顺江而下？</p>
+          </article>
+          <article class="card reveal">
+            <h3>还有什么？</h3>
+            <p>诗里有地名，地名背后是空间、距离与人生。同一片山河，还留下过哪些诗词？</p>
+          </article>
+        </div>
+        <p class="note">项目的起点：把“阅读一首诗”，变成“探索一方山河”。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 product -->
+  <section class="block tint">
+    <div class="wrap">
+      <p class="eyebrow">01 为什么做<span class="minute">4 分钟</span></p>
+      <h2>先看成品：一张可以点、可以读、可以搜的地图</h2>
+      <div class="section-body">
+        <div class="flow">
+          <div class="step reveal"><em>STEP 1</em><b>选择时代</b><span>唐诗 / 宋词，搜索诗名、作者或地点，唐诗三百首 / 宋词三百首。</span></div>
+          <div class="step reveal"><em>STEP 2</em><b>点击圆点</b><span>查看该区域热度最高的五首。</span></div>
+          <div class="step reveal"><em>STEP 3</em><b>进入详情</b><span>读全文、浅解与地理小笺。</span></div>
+          <div class="step reveal"><em>STEP 4</em><b>继续探索</b><span>搜索、筛选、分页或切换地图。</span></div>
+        </div>
+        <div class="figures" style="margin-top:26px; grid-template-columns:1fr;">
+          <figure class="reveal">
+            <img src="/share/map-thematic.png" alt="专题地图示意：盛唐十五道行政区划与诗作聚合点" />
+            <figcaption><strong>专题地图</strong>区块清楚、关系直观，适合课堂讲解与快速查找。</figcaption>
+          </figure>
+        </div>
+        <p class="note">核心不是“看地图”，而是“沿地图读诗”。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 timeline -->
+  <section class="block">
+    <div class="wrap">
+      <p class="eyebrow">02 怎样做出来<span class="minute">3 分钟</span></p>
+      <h2>开发时间线：四个开发日，持续迭代</h2>
+      <div class="section-body">
+        <div class="timeline">
+          <div class="tl-item reveal">
+            <p class="tl-day">11 月 15 日</p>
+            <h3>初版上线</h3>
+            <ul>
+              <li>唐诗 300 首、盛唐十五道</li>
+              <li>区域聚合点与前五</li>
+              <li>全量诗库与分页</li>
+            </ul>
+          </div>
+          <div class="tl-item reveal">
+            <p class="tl-day">11 月 16 日</p>
+            <h3>扩展与移动适配</h3>
+            <ul>
+              <li>新增宋词 300 首、北宋二十四路</li>
+              <li>唐宋切换</li>
+              <li>手机手势与防跳屏</li>
+            </ul>
+          </div>
+          <div class="tl-item reveal">
+            <p class="tl-day">11 月 17 日</p>
+            <h3>体验集中完善</h3>
+            <ul>
+              <li>专题 / 对照地图</li>
+              <li>三击关闭与使用指南</li>
+              <li>滚动提示、零收录区域也可见</li>
+            </ul>
+          </div>
+          <div class="tl-item reveal">
+            <p class="tl-day">11 月 18 日</p>
+            <h3>历史边界补充</h3>
+            <ul>
+              <li>研究都护府体系</li>
+              <li>叠加安西、北庭虚线边界与标注</li>
+              <li>同步更新线上版本</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note">节奏不是“一次做完”，而是“先能用，再好读，再更准确”。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 collaboration -->
+  <section class="block dark">
+    <div class="wrap">
+      <p class="eyebrow">02 怎样做出来<span class="minute">2 分钟</span></p>
+      <h2>不是 AI 独自完成，而是四方协作</h2>
+      <div class="section-body grid g4">
+        <article class="card reveal">
+          <h3>人</h3>
+          <ul>
+            <li>提出方向</li>
+            <li>决定做什么</li>
+            <li>判断好不好</li>
+            <li>核验历史与体验</li>
+          </ul>
+        </article>
+        <article class="card reveal">
+          <h3>AI</h3>
+          <ul>
+            <li>加速实现</li>
+            <li>生成网页与脚本</li>
+            <li>根据反馈修改</li>
+            <li>协助排查问题</li>
+          </ul>
+        </article>
+        <article class="card reveal">
+          <h3>源</h3>
+          <ul>
+            <li>开放数据</li>
+            <li>开源诗词文本</li>
+            <li>公开地理数据</li>
+            <li>历史区划研究</li>
+          </ul>
+        </article>
+        <article class="card reveal">
+          <h3>网</h3>
+          <ul>
+            <li>发布传播</li>
+            <li>浏览器呈现</li>
+            <li>Traesite 上线</li>
+            <li>链接便捷分享</li>
+          </ul>
+        </article>
+      </div>
+      <p class="note">AI 降低实现门槛；人仍然负责问题、审美、事实与取舍。</p>
+    </div>
+  </section>
+
+  <!-- 07 tools -->
+  <section class="block" id="tools">
+    <div class="wrap">
+      <p class="eyebrow">02 怎样做出来<span class="minute">3 分钟</span></p>
+      <h2>用了哪些工具？把它们翻译成大白话</h2>
+      <div class="section-body">
+        <div class="table">
+          <div class="table-row head"><span>工具</span><span>白话解释</span><span>在项目里做什么</span></div>
+          <div class="table-row reveal"><b>Trae AI</b><span>对话式开发伙伴</span><span>生成页面、修改功能、协助排错</span></div>
+          <div class="table-row reveal"><b>React + TypeScript</b><span>网页积木 + 拼写检查</span><span>组织页面结构，提前发现差错</span></div>
+          <div class="table-row reveal"><b>SVG</b><span>可无限放大的数字地图</span><span>绘制区域、圆点、边界与地名</span></div>
+          <div class="table-row reveal"><b>Python + Shapely + PyProj</b><span>地理数据整理与坐标换算</span><span>清洗疆域数据，生成可用地图</span></div>
+          <div class="table-row reveal"><b>Traesite</b><span>网站发布与访问</span><span>发布网站，提供统一访问入口</span></div>
+        </div>
+        <p class="note">另有 Git 记录每次修改，像“修订历史”一样便于追踪与回溯。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 step 1 data -->
+  <section class="block tint" id="process">
+    <div class="wrap">
+      <p class="eyebrow">02 关键步骤 · 一<span class="minute">3 分钟</span></p>
+      <h2>先把诗词整理好：内容准确，才有后面的地图</h2>
+      <div class="section-body">
+        <div class="stats">
+          <div class="stat reveal"><strong>600</strong><span>首唐宋诗词</span></div>
+          <div class="stat reveal"><strong>39</strong><span>个历史区域</span></div>
+          <div class="stat reveal"><strong>6</strong><span>类核心信息</span></div>
+        </div>
+        <div class="grid g3">
+          <article class="card reveal">
+            <h3>每首作品包含什么？</h3>
+            <p>标题、作者、正文、浅解；地理位置、区域归属。</p>
+          </article>
+          <article class="card reveal">
+            <h3>收集文本</h3>
+            <p>开源诗词库。</p>
+          </article>
+          <article class="card reveal">
+            <h3>补充解释</h3>
+            <p>浅解与地理小笺。</p>
+          </article>
+        </div>
+        <div class="grid g2" style="margin-top:18px;">
+          <article class="card reveal">
+            <h3>建立关联</h3>
+            <p>唐诗归十五道，宋词归二十四路。</p>
+          </article>
+          <article class="card reveal">
+            <h3>数据原则</h3>
+            <p>开源文本没有可靠创作年份，就不凭空猜测、不强行补齐。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 step 2 map -->
+  <section class="block">
+    <div class="wrap">
+      <p class="eyebrow">02 关键步骤 · 二<span class="minute">4 分钟</span></p>
+      <h2>再把历史画成地图：先研究，再绘制</h2>
+      <div class="section-body">
+        <div class="flow five">
+          <div class="step reveal"><em>01</em><b>查史料</b><span>明确唐代十五道、北宋二十四路。</span></div>
+          <div class="step reveal"><em>02</em><b>定区域</b><span>记录治所、今属地与历史说明。</span></div>
+          <div class="step reveal"><em>03</em><b>画边界</b><span>用 SVG 描绘可缩放的区域。</span></div>
+          <div class="step reveal"><em>04</em><b>放地名</b><span>自动避让重叠，必要时加引线。</span></div>
+          <div class="step reveal"><em>05</em><b>连诗词</b><span>让每个区域连接对应作品。</span></div>
+        </div>
+        <div class="grid g2" style="margin-top:24px;">
+          <article class="card reveal">
+            <h3>为什么要研究都护府？</h3>
+            <p>十五道之外还有都护府等体系；轮台、安西等地名与边塞诗密切相关。</p>
+          </article>
+          <article class="card reveal">
+            <h3>地图不是装饰</h3>
+            <p>区域、地名与诗词彼此连接，才能支持真正的探索。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 step 3 interaction -->
+  <section class="block tint">
+    <div class="wrap">
+      <p class="eyebrow">02 关键步骤 · 三<span class="minute">3 分钟</span></p>
+      <h2>让地图真正好用：从圆点到一首完整的诗</h2>
+      <div class="section-body">
+        <div class="flow">
+          <div class="step reveal"><em>01</em><b>圆点</b><span>大小表示收录数量。</span></div>
+          <div class="step reveal"><em>02</em><b>区域前五</b><span>先看最有代表性或热度高的作品。</span></div>
+          <div class="step reveal"><em>03</em><b>诗词详情</b><span>全文、浅解、地理小笺。</span></div>
+          <div class="step reveal"><em>04</em><b>继续发现</b><span>搜索、筛选、分页与复制。</span></div>
+        </div>
+        <div class="grid g2" style="margin-top:24px;">
+          <article class="card reveal">
+            <h3>为“0 首”也保留位置</h3>
+            <p>河东路暂无收录，也显示名称、0 和一个小点。</p>
+          </article>
+          <article class="card reveal">
+            <h3>让不同人都能操作</h3>
+            <p>支持键盘导航，并兼顾电脑点击与手机手势。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 two maps -->
+  <section class="block">
+    <div class="wrap">
+      <p class="eyebrow">02 关键步骤 · 四<span class="minute">3 分钟</span></p>
+      <h2>为什么保留两种地图？因为用途不同</h2>
+      <div class="section-body figures">
+        <figure class="reveal">
+          <img src="/share/map-thematic.png" alt="专题地图：十五道区块与聚合圆点" />
+          <figcaption>
+            <strong>专题地图 · 看清楚分区</strong>
+            区块清楚、关系直观，适合课堂讲解与快速查找。
+          </figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="/share/map-reference.png" alt="对照地图：以洛阳为中心的接近真实的疆域轮廓" />
+          <figcaption>
+            <strong>对照地图 · 对照真实轮廓</strong>
+            疆域更接近历史地理，适合对照山河位置与都护府。
+          </figcaption>
+        </figure>
+      </div>
+      <p class="note">不是新地图替代旧地图，而是让不同阅读需求都有入口。</p>
+    </div>
+  </section>
+
+  <!-- 12 mobile -->
+  <section class="block tint">
+    <div class="wrap">
+      <p class="eyebrow">02 关键步骤 · 五<span class="minute">3 分钟</span></p>
+      <h2>最后照顾每一个使用细节，尤其是手机</h2>
+      <div class="section-body grid g3">
+        <article class="card reveal">
+          <span class="num">字</span>
+          <h3>看得清</h3>
+          <ul>
+            <li>两轮放大字体</li>
+            <li>搜索结果适配小屏</li>
+            <li>按钮保留足够空间</li>
+          </ul>
+        </article>
+        <article class="card reveal">
+          <span class="num">划</span>
+          <h3>划得顺</h3>
+          <ul>
+            <li>左右滑动关闭详情</li>
+            <li>避免误回退整个页面</li>
+            <li>切换诗集不再跳屏</li>
+          </ul>
+        </article>
+        <article class="card reveal">
+          <span class="num">找</span>
+          <h3>找得到</h3>
+          <ul>
+            <li>地图放大后有滚动提示</li>
+            <li>三击关闭配有文字说明</li>
+            <li>帮助页采用同样逻辑</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 launch -->
+  <section class="block dark" id="launch">
+    <div class="wrap">
+      <p class="eyebrow">03 如何上线与迭代<span class="minute">2 分钟</span></p>
+      <h2>从电脑里的项目，到任何人都能打开的网页</h2>
+      <div class="section-body">
+        <div class="flow">
+          <div class="step reveal"><em>01</em><b>本地完成</b><span>页面与数据。</span></div>
+          <div class="step reveal"><em>02</em><b>构建网页</b><span>生成发布文件。</span></div>
+          <div class="step reveal"><em>03</em><b>Traesite 发布</b><span>traesite.cn</span></div>
+          <div class="step reveal"><em>04</em><b>在线分享</b><span>统一访问入口。</span></div>
+        </div>
+        <div class="grid g2" style="margin-top:26px;">
+          <article class="card reveal">
+            <h3>访问平台</h3>
+            <p>Traesite：<a href="https://37k39efxx9ty2kvgaxg.traesite.cn" target="_blank" rel="noreferrer" style="color:#e8dcc1;border-bottom:1px solid rgba(210,166,78,.5)">37k39efxx9ty2kvgaxg.traesite.cn</a></p>
+            <p>每次功能更新后重新构建并同步发布。</p>
+          </article>
+          <article class="card reveal">
+            <h3>迭代方式</h3>
+            <p>先上线、再试用、再修正。真实使用中的反馈，决定下一轮改什么。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 challenges -->
+  <section class="block">
+    <div class="wrap">
+      <p class="eyebrow">03 如何上线与迭代<span class="minute">3 分钟</span></p>
+      <h2>四个真实难题：答案都来自试用、反馈与修正</h2>
+      <div class="section-body grid g2">
+        <article class="card reveal">
+          <h3>标签重叠 → 自动布局</h3>
+          <p>地名挤在一起。像安排座位一样自动避让，仍放不下就加引线。</p>
+        </article>
+        <article class="card reveal">
+          <h3>历史口径 → 双地图</h3>
+          <p>古今地图难兼顾。同时保留专题与对照地图，不用一种视图包打天下。</p>
+        </article>
+        <article class="card reveal">
+          <h3>手势冲突 → 精细处理</h3>
+          <p>手机滑动会误回退。识别滑动方向，把关闭动作限制在诗词详情页。</p>
+        </article>
+        <article class="card reveal">
+          <h3>信息缺失 → 守住事实</h3>
+          <p>原始数据缺少年份。查证开源数据后不猜测、不编造，停止无可靠来源的补充。</p>
+        </article>
+      </div>
+      <p class="note">关键经验：AI 可以加速修改，但“什么是对的”仍需要人来判断。</p>
+    </div>
+  </section>
+
+  <!-- 15 value -->
+  <section class="block tint" id="value">
+    <div class="wrap">
+      <p class="eyebrow">04 价值与讨论<span class="minute">2 分钟</span></p>
+      <h2>这个项目带来的，不只是一个网页</h2>
+      <div class="section-body grid g3">
+        <article class="card reveal">
+          <span class="num">01</span>
+          <h3>从想法到原型</h3>
+          <p>AI 降低了实现门槛，非工程专业也能参与数字产品创造。</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">02</span>
+          <h3>从文本到空间</h3>
+          <p>诗词、历史与地理结合后，知识变得可定位、可比较、可探索。</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">03</span>
+          <h3>从完成到好用</h3>
+          <p>真正决定体验的，是一次次试用、反馈和对细节的坚持。</p>
+        </article>
+      </div>
+      <div class="grid g4" style="margin-top:18px;">
+        <article class="card reveal">
+          <h3>课堂教学</h3>
+          <p>把诗放进地图讲。</p>
+        </article>
+        <article class="card reveal">
+          <h3>文化展陈</h3>
+          <p>让观众自主探索。</p>
+        </article>
+        <article class="card reveal">
+          <h3>旅行阅读</h3>
+          <p>带着诗词看山河。</p>
+        </article>
+        <article class="card reveal">
+          <h3>亲子共学</h3>
+          <p>从地点激发好奇。</p>
+        </article>
+      </div>
+      <p class="note">技术把入口做轻，文化把内容做深。</p>
+    </div>
+  </section>
+
+  <!-- 16 closing -->
+  <section class="block dark">
+    <div class="wrap">
+      <p class="eyebrow">04 价值与讨论<span class="minute">20 分钟</span></p>
+      <div class="closing" style="margin-top:18px;padding-top:0;border-top:0;">
+        <h2>谢谢聆听</h2>
+        <div class="addr">
+          <small>Traesite 访问地址</small>
+          <a href="https://37k39efxx9ty2kvgaxg.traesite.cn" target="_blank" rel="noreferrer">37k39efxx9ty2kvgaxg.traesite.cn</a>
+        </div>
+      </div>
+
+      <p class="lede" style="margin-top:26px;">提问与讨论 · 20 分钟</p>
+      <div class="questions">
+        <div class="question reveal"><b>1</b><p>如果用于课堂或展览，你最想增加什么？</p></div>
+        <div class="question reveal"><b>2</b><p>你更想沿着诗人的足迹，还是沿着城市读诗？</p></div>
+        <div class="question reveal"><b>3</b><p>AI 参与文化产品，应守住哪些事实与表达边界？</p></div>
+      </div>
+
+      <p class="note">诗词山河 · 让每一首诗回到它诞生的山河之间</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="f-brand"><span class="seal">诗</span><span>诗词山河 · 让每一首诗回到它诞生的山河之间</span></div>
+    <a class="back" href="/">返回地图</a>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var bar = document.getElementById('progressBar');
+    var onScroll = function () {
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - doc.clientHeight;
+      bar.style.width = (max > 0 ? (doc.scrollTop / max) * 100 : 0) + '%';
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>

@@ -244,7 +244,7 @@ export default function App() {
       </main>
 
       <footer className="site-footer">
-        <div className="footer-brand"><span className="brand-seal small">诗</span><span>诗词山河 · 让每一首{noun}回到它的山水之间</span></div>
+        <div className="footer-brand"><a className="brand-seal small" href="/share.html" aria-label="查看创作分享" title="创作分享">诗</a><span>诗词山河 · 让每一首{noun}回到它的山水之间</span></div>
         <p>{collection.footerSource}</p>
       </footer>
 
