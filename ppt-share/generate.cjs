@@ -411,10 +411,10 @@ function drawMap(slide, x, y, w, h, realistic = false) {
     slide.addText(s[1], { x: x + 0.18, y: 2.56, w: 1.64, h: 0.22, fontSize: 10.5, color: C.muted, fontFace: FONT_BODY, align: "center" });
     if (i < 3) addArrow(slide, x + 2.03, 2.05, 0.22);
   });
-  addCard(slide, 0.5, 3.25, 4.3, 1.42, "访问平台", "Traesite：37k39efxx9ty2kvgaxg.traesite.cn\n每次功能更新后重新构建并同步发布", { bodySize: 11, lineSpacing: 19, fill: C.paleBlue });
+  addCard(slide, 0.5, 3.25, 4.3, 1.42, "访问平台", "Traesite：cultural-on-map.traesite.cn\n每次功能更新后重新构建并同步发布", { bodySize: 11, lineSpacing: 19, fill: C.paleBlue });
   slide.addShape(pres.shapes.RECTANGLE, { x: 5.05, y: 3.25, w: 4.45, h: 1.42, fill: { color: C.primary }, line: { color: C.primary } });
   slide.addText("Traesite 访问地址", { x: 5.35, y: 3.49, w: 3.85, h: 0.3, fontSize: 15, bold: true, color: C.accent, fontFace: FONT_TITLE, align: "center" });
-  slide.addText("37k39efxx9ty2kvgaxg.traesite.cn", { x: 5.3, y: 4.03, w: 3.95, h: 0.3, fontSize: 13, bold: true, color: C.white, fontFace: FONT_BODY, align: "center" });
+  slide.addText("cultural-on-map.traesite.cn", { x: 5.3, y: 4.03, w: 3.95, h: 0.3, fontSize: 13, bold: true, color: C.white, fontFace: FONT_BODY, align: "center" });
   slide.render();
 }
 
@@ -487,7 +487,7 @@ function drawMap(slide, x, y, w, h, realistic = false) {
   });
   slide.addShape(pres.shapes.RECTANGLE, { x: 6.55, y: 0.78, w: 2.75, h: 1.1, fill: { color: C.primary2 }, line: { color: "567681", width: 0.7 } });
   slide.addText("Traesite 访问地址", { x: 6.77, y: 0.98, w: 2.3, h: 0.23, fontSize: 11, color: "C7D7D6", fontFace: FONT_BODY, align: "center" });
-  slide.addText("37k39efxx9ty2kvgaxg.\ntraesite.cn", { x: 6.77, y: 1.3, w: 2.3, h: 0.42, fontSize: 13, bold: true, color: C.white, fontFace: FONT_BODY, align: "center", lineSpacing: 18 });
+  slide.addText("cultural-on-map.\ntraesite.cn", { x: 6.77, y: 1.3, w: 2.3, h: 0.42, fontSize: 13, bold: true, color: C.white, fontFace: FONT_BODY, align: "center", lineSpacing: 18 });
   slide.addText("诗词山河 · 让每一首诗回到它诞生的山河之间", { x: 0.68, y: 4.85, w: 8.65, h: 0.28, fontSize: 13, color: "AFC4C5", fontFace: FONT_TITLE });
   slide.render();
 }
