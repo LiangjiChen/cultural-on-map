@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowRight, BookOpen, CircleHelp, Compass, Info, Library, Map, MapPin, Search, X } from 'lucide-react'
+import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, CircleHelp, Compass, Info, Library, Map, MapPin, Search, X } from 'lucide-react'
 import { TangMap } from './components/TangMap'
 import { SongMap } from './components/SongMap'
 import { RegionPanel } from './components/RegionPanel'
@@ -31,6 +31,7 @@ export default function App() {
   const [globalQuery, setGlobalQuery] = useState('')
   const [searchFocused, setSearchFocused] = useState(false)
   const [scrollSignal, setScrollSignal] = useState(0)
+  const [indexCollapsed, setIndexCollapsed] = useState(false)
 
   const collection = collections[collectionId]
   const { poems, regions, regionById, dynasty, noun, unit } = collection
@@ -166,11 +167,14 @@ export default function App() {
           </div>
         </section>
 
-        <section className="explore-layout" id="map-section">
+        <section className={`explore-layout${selectedRegion ? ' has-region' : ''}${indexCollapsed ? ' index-collapsed' : ''}`} id="map-section">
           <aside className="region-index">
             <div className="region-index-head">
               <div><Compass size={18} /><h2>{collection.indexTitle}</h2></div>
-              <span>按数量</span>
+              <div className="region-index-tools">
+                <span>按数量</span>
+                <button className="index-collapse" onClick={() => setIndexCollapsed(true)} aria-label="隐藏地域索引" title="收起索引"><ChevronLeft size={15} /></button>
+              </div>
             </div>
             <p className="region-index-intro">{collection.indexIntro}</p>
             <div className="region-index-list">
@@ -196,6 +200,9 @@ export default function App() {
           <div className="map-card">
             <header className="map-card-header">
               <div className="map-title">
+                <button className="index-toggle" onClick={() => setIndexCollapsed(value => !value)} aria-expanded={!indexCollapsed} aria-label={indexCollapsed ? '展开地域索引' : '收起地域索引'} title={indexCollapsed ? '展开索引' : '收起索引'}>
+                  {indexCollapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
+                </button>
                 <span className="map-title-icon"><Map size={20} /></span>
                 <div><h2>{collection.mapTitle}</h2><p>{collection.mapSubtitle}</p></div>
               </div>
@@ -214,16 +221,6 @@ export default function App() {
               ) : (
                 <SongMap mapStyle={mapStyle} counts={counts} selectedRegionId={selectedRegionId} onSelect={selectRegion} />
               )}
-              <RegionPanel
-                region={selectedRegion}
-                poems={selectedPoems}
-                unit={unit}
-                noun={noun}
-                scrollSignal={scrollSignal}
-                onClose={() => setSelectedRegionId(null)}
-                onOpenPoem={openPoem}
-                onMore={() => openLibrary(selectedRegionId)}
-              />
               {!selectedRegion && (
                 <div className="map-selection-hint"><MapPin size={15} />点击朱砂圆点，寻访一方{noun}意<em>左右滑动</em></div>
               )}
@@ -233,6 +230,16 @@ export default function App() {
               <span>地图为文化阅读示意，不作为历史疆界考据</span>
             </footer>
           </div>
+          <RegionPanel
+            region={selectedRegion}
+            poems={selectedPoems}
+            unit={unit}
+            noun={noun}
+            scrollSignal={scrollSignal}
+            onClose={() => setSelectedRegionId(null)}
+            onOpenPoem={openPoem}
+            onMore={() => openLibrary(selectedRegionId)}
+          />
         </section>
 
         <section className="poetry-quote-strip">

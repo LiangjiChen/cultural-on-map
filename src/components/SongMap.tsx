@@ -5,6 +5,7 @@ import { classicSongRegions, songRegions as realisticRegions } from '../data/son
 import { songLabels, songMountains, songOuterRegions, songRiverLabels, songRivers, songSeaLabels } from '../data/mapGeometry'
 import { layoutMapLabels, markerRadius } from './mapLabels'
 import { MapScrollHints } from './MapScrollHints'
+import { useMapPan } from './useMapPan'
 
 interface SongMapProps {
   mapStyle: 'classic' | 'realistic'
@@ -20,6 +21,7 @@ export function SongMap({ mapStyle, counts, selectedRegionId, onSelect }: SongMa
   const [showLabels, setShowLabels] = useState(true)
   const [hoveredId, setHoveredId] = useState<string | null>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
+  const pan = useMapPan(scrollRef)
   const zoomFocusRef = useRef<{ x: number; y: number } | null>(null)
   const isClassic = mapStyle === 'classic'
   const regions = isClassic ? classicSongRegions : realisticRegions
@@ -86,7 +88,7 @@ export function SongMap({ mapStyle, counts, selectedRegionId, onSelect }: SongMa
         <button className="map-tool icon-only" onClick={resetMap} aria-label="重置地图"><RotateCcw size={15} /></button>
       </div>
 
-      <div className="map-scroll" ref={scrollRef}>
+      <div className={zoom > 1 ? 'map-scroll can-pan' : 'map-scroll'} ref={scrollRef} {...pan}>
         <svg
           viewBox={viewBox}
           className="map-svg"

@@ -5,6 +5,7 @@ import { classicRegions, regions as realisticRegions } from '../data/regions'
 import { tangLabels, tangMountains, tangOuterRegions, tangRiverLabels, tangRivers, tangSeaLabels } from '../data/mapGeometry'
 import { layoutMapLabels, markerRadius } from './mapLabels'
 import { MapScrollHints } from './MapScrollHints'
+import { useMapPan } from './useMapPan'
 
 interface TangMapProps {
   mapStyle: 'classic' | 'realistic'
@@ -20,6 +21,7 @@ export function TangMap({ mapStyle, counts, selectedRegionId, onSelect }: TangMa
   const [showLabels, setShowLabels] = useState(true)
   const [hoveredId, setHoveredId] = useState<string | null>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
+  const pan = useMapPan(scrollRef)
   const zoomFocusRef = useRef<{ x: number; y: number } | null>(null)
   const isClassic = mapStyle === 'classic'
   const regions = isClassic ? classicRegions : realisticRegions
@@ -86,7 +88,7 @@ export function TangMap({ mapStyle, counts, selectedRegionId, onSelect }: TangMa
         <button className="map-tool icon-only" onClick={resetMap} aria-label="重置地图"><RotateCcw size={15} /></button>
       </div>
 
-      <div className="map-scroll" ref={scrollRef}>
+      <div className={zoom > 1 ? 'map-scroll can-pan' : 'map-scroll'} ref={scrollRef} {...pan}>
         <svg
           viewBox={viewBox}
           className="map-svg"
