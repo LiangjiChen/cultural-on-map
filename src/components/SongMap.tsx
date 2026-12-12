@@ -6,6 +6,7 @@ import { songLabels, songMountains, songOuterRegions, songRiverLabels, songRiver
 import { layoutMapLabels, markerRadius } from './mapLabels'
 import { MapScrollHints } from './MapScrollHints'
 import { useMapPan } from './useMapPan'
+import { useMapWheelZoom } from './useMapWheelZoom'
 
 interface SongMapProps {
   mapStyle: 'classic' | 'realistic'
@@ -23,6 +24,7 @@ export function SongMap({ mapStyle, counts, selectedRegionId, onSelect }: SongMa
   const scrollRef = useRef<HTMLDivElement>(null)
   const pan = useMapPan(scrollRef)
   const zoomFocusRef = useRef<{ x: number; y: number } | null>(null)
+  useMapWheelZoom(scrollRef, setZoom, zoomFocusRef)
   const isClassic = mapStyle === 'classic'
   const regions = isClassic ? classicSongRegions : realisticRegions
   const viewBox = isClassic

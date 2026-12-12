@@ -6,6 +6,7 @@ import { tangLabels, tangMountains, tangOuterRegions, tangRiverLabels, tangRiver
 import { layoutMapLabels, markerRadius } from './mapLabels'
 import { MapScrollHints } from './MapScrollHints'
 import { useMapPan } from './useMapPan'
+import { useMapWheelZoom } from './useMapWheelZoom'
 
 interface TangMapProps {
   mapStyle: 'classic' | 'realistic'
@@ -23,6 +24,7 @@ export function TangMap({ mapStyle, counts, selectedRegionId, onSelect }: TangMa
   const scrollRef = useRef<HTMLDivElement>(null)
   const pan = useMapPan(scrollRef)
   const zoomFocusRef = useRef<{ x: number; y: number } | null>(null)
+  useMapWheelZoom(scrollRef, setZoom, zoomFocusRef)
   const isClassic = mapStyle === 'classic'
   const regions = isClassic ? classicRegions : realisticRegions
   const viewBox = isClassic
